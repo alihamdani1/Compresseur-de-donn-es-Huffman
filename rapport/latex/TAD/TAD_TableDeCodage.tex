@@ -1,0 +1,23 @@
+\begin{tad}
+    \tadNom{TableDeCodage}
+    \tadDependances{\textbf{Octet}, \booleen, \textbf{CodeBinaire}}
+    \begin{tadOperations}{octetVersCodeBinaire}
+        \tadOperation{creerTableCodage}{}{\textbf{TableDeCodage}}
+        \tadOperationAvecPreconditions{ajouterCodage}{\tadParams{\textbf{TableDeCodage},\textbf{Octet},\textbf{CodeBinaire}}}{\textbf{TableDeCodage}}
+        \tadOperation{octetPresent}{\tadParams{\textbf{TableDeCodage},\textbf{Octet}}}{\textbf{\booleen}}
+        \tadOperationAvecPreconditions{octetVersCodeBinaire}{\tadParams{\textbf{TableDeCodage},\textbf{Octet}}}{\textbf{CodeBinaire}}
+    \end{tadOperations}
+
+    \begin{tadPreconditions}{octetVersCodeBinaire(t, codeBinaire)}
+        \tadPrecondition{ajouterCodage(t,octet,codeBinaire)}{non(octetPresent(t, octet))}
+        \tadPrecondition{octetVersCodeBinaire(t, octet)}{octetPresent(t, octet)}
+    \end{tadPreconditions}
+
+    \begin{tadAxiomes}
+    	\tadAxiome{octetPresent(ajouterCodage(t, octet, codeBinaire), octet)}
+    	\tadAxiome{non(octetPresent(creerTableCodage(), octet))}
+        \tadAxiome{octetVersCodeBinaire(ajouterCodage(t, octet, codeBinaire), octet)=codeBinaire}
+    \end{tadAxiomes}
+    
+
+\end{tad}

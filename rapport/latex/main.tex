@@ -1,0 +1,65 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc} % encodage du fichier
+\usepackage[french]{babel} % document en francais
+\usepackage[T1]{fontenc} % pour les caracteres accentues
+\usepackage{geometry}
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{Ressources/pseudocode}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{graphicx}  % Package pour l'inclusion d'images
+\usepackage{libertine}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{1ex plus 0.5ex minus 0.2ex}
+\newcommand{\hsp}{\hspace{20pt}}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\graphicspath{{Ressources/}}
+
+%%definition de commandes
+\newcommand{\octet}{\textbf{Octet}}
+\newcommand{\codebinaire}{\textbf{CodeBinaire}}
+\newcommand{\tabledecodage}{\textbf{TableDeCodage}}
+\newcommand{\statistiques}{\textbf{Statistiques}}
+\newcommand{\bit}{\textbf{Bit}}
+\newcommand{\arbredehuffman}{\textbf{ArbreDeHuffman}}
+\newcommand{\filedepriorite}{\textbf{FileDePriorite}}
+\newcommand{\element}{\textbf{Element}}
+\newcommand{\fichierbinaire}{\textbf{FichierBinaire}}
+
+\begin{document}
+	
+    \input{Rapport/PageDeGarde.tex}
+	
+    \tableofcontents
+	
+    \chapter{Introduction} 
+        \input{Rapport/Introduction.tex}
+    
+    \chapter{Types Abstraits de Données}
+        \input{TAD/TAD_main.tex}
+
+    \chapter{Compression}
+        \input{Compression/Compression_main.tex}
+    
+    \chapter{Décompression}
+        \input{Decompression/Decompression_main.tex}
+
+    \chapter{Développement}
+        \input{Rapport/Developpement.tex}
+
+    \chapter{Distribution des tâches}
+        \input{Rapport/Taches.tex}
+
+    \chapter{Conclusion}
+        \input{Rapport/Conclusion.tex}
+
+
+\end{document}

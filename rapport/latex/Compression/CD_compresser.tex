@@ -1,0 +1,25 @@
+\begin{algorithme}
+    \procedure{compresser}{\paramEntreeSortie{f : \fichierbinaire}, \paramSortie{fCompresse : \fichierbinaire}}
+    {estOuvert(f) et (mode(f) $=$ lecture)}
+    {s : \statistiques, taillefb : Naturel}
+    {
+        \instruction{positionnerAuDebut(f)}
+        \instruction{ouvrir(fbCompresse, ecriture)}
+        \\
+        \instruction{obtenirStatistiquesEtTailleFichier(f, s, taillefb)}    
+        \\
+        \instruction{ecrireIdentifiant(fbCompresse)}
+        \instruction{ecrireTailleFichier(fbCompresse, taillefb)}
+        \sialors{taillefb > 0}
+        {
+            \instruction{ecrireStatistiques(fbCompresse, s)}
+            \affecter{a}{construireArbreDeHuffman(s)}
+            \sialors{non(estUneFeuille(a))}{
+                \instruction{encoder(fb, obtenirTableDeCodage(a), fCompresse)}
+            }
+            \instruction{liberer(a)}
+        }
+        \\
+        \instruction{fermer(fbCompresse)}
+    }
+\end{algorithme}

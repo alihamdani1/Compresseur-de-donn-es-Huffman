@@ -1,0 +1,25 @@
+\begin{algorithme}
+
+    \signatureFonction{arbreDeHuffman}
+    {o : \octet, n : \naturel}
+    {\arbredehuffman}{}
+    \signatureFonction{fusionner}{ag : \arbredehuffman, ad : \arbredehuffman} {\arbredehuffman}{}
+    \signatureFonction{estUneFeuille}{a: \arbredehuffman}
+    {\booleen}{}
+    \signatureFonction{obtenirOctect}
+    {a: \arbredehuffman}
+    {\octet}{estUneFeuille(a)}
+    \signatureFonction{obtenirFrequence}
+    {a: \arbredehuffman}
+    {\naturel}{}
+    \signatureFonction{obtenirFilsGauche}
+    {a: \arbredehuffman}
+    {\arbredehuffman}{non(estUneFeuille(a))}
+    \signatureFonction{obtenirFilsDroit}
+    {a: \arbredehuffman}
+    {\arbredehuffman}{non(estUneFeuille(a))}
+    \signatureProcedure{liberer}{\paramEntree{arbre : \arbredehuffman}}{}
+    \\
+    \commentaire{Procédure métier permettant de libérer un arbre de Huffman de la mémoire}
+    
+\end{algorithme}

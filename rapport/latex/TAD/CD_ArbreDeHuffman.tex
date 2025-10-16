@@ -1,0 +1,73 @@
+\begin{algorithme}
+	\type{ArbreDeHuffman}{$\widehat{}$ Noeud}
+	\begin{enregistrement}{Noeud}
+		\champEnregistrement{octet}{\octet}
+		\champEnregistrement{frequence}{\naturel}
+		\champEnregistrement{estUneFeuille}{\booleen}
+		\champEnregistrement{filsGauche}{\arbredehuffman}
+		\champEnregistrement{filsDroit}{\arbredehuffman}
+	\end{enregistrement}
+	\\
+    \fonction{arbreDeHuffman}{o : \octet, f : \naturel}{\arbredehuffman}{}
+    {a : ArbreDeHuffman}
+    {
+        \instruction{\allouer{a}}
+        \affecter{a\motclefDereferencer .octet}{o}
+        \affecter{a\motclefDereferencer .frequence}{f}
+        \affecter{a\motclefDereferencer .estUneFeuille}{\textbf{Vrai}}
+        \affecter{a\motclefDereferencer .filsGauche}{\textbf{NIL}}
+        \affecter{a\motclefDereferencer .filsDroit}{\textbf{NIL}}
+        \retourner{a}
+    }
+	\\
+    \fonction{fusionner}{$a_g$, $a_d$ : \arbredehuffman}{\arbredehuffman}{}
+    {racine : \arbredehuffman}
+    {
+        \instruction{\allouer{racine}}
+        \affecter{racine\motclefDereferencer .filsGauche}{$a_g$}
+        \affecter{racine\motclefDereferencer .filsDroit}{$a_d$}
+        \affecter{racine\motclefDereferencer .estUneFeuille}{\textbf{Faux}}
+        \affecter{racine\motclefDereferencer .frequence}{obtenirFrequence($a_g$) + obtenirFrequence($a_d$)}
+        \retourner{racine}
+    }
+	\\
+    \fonction{estUneFeuille}{a : \arbredehuffman}{\booleen}{}
+    {}
+    {
+        \retourner{a\motclefDereferencer .estUneFeuille}
+    }
+	\\
+    \fonction{obtenirOctet}{a : \arbredehuffman}{\octet}{estUneFeuille(a)}
+    {}
+    {
+        \retourner{a\motclefDereferencer .octet}
+    }
+	\\
+    \fonction{obtenirFrequence}{a : \arbredehuffman}{\naturel}{}
+    {}
+    {
+        \retourner{a\motclefDereferencer .frequence}
+    }
+	\\
+    \fonction{obtenirFilsGauche}{a : \arbredehuffman}{\arbredehuffman}{non(estUneFeuille(a))}
+    {}
+    {
+        \retourner{a\motclefDereferencer .filsGauche}
+    }
+	\\
+    \fonction{obtenirFilsDroit}{a : \arbredehuffman}{\arbredehuffman}{non(estUneFeuille(a))}
+    {}
+    {
+        \retourner{a\motclefDereferencer .filsDroit}
+    }
+    \\
+    \procedure{liberer}{\paramEntree{arbre : \arbredehuffman}}{}{}
+    {
+        \sialors{non(estUneFeuille(arbre))}
+        {
+            \instruction{liberer(obtenirFilsGauche(arbre))}
+            \instruction{liberer(obtenirFilsDroit(arbre))}
+        }
+        \instruction{\textbf{desallouer}(arbre)}
+    }
+\end{algorithme}

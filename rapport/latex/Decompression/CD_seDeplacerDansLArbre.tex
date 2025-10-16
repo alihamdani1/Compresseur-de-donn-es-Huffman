@@ -1,0 +1,12 @@
+\begin{algorithme}
+    \procedure{seDeplacerDansLArbre}{\paramEntree{bit : \bit}, \paramEntreeSortie{arbreCourant : \arbredehuffman}}{}{}
+    {
+        \sialorssinon{bit = bitA0}
+        {
+            \affecter{arbreCourant}{obtenirFilsGauche(arbreCourant)}
+        }
+        {
+            \affecter{arbreCourant}{obtenirFilsDroit(arbreCourant)}
+        }
+    }
+\end{algorithme}

@@ -1,0 +1,28 @@
+\begin{tad}
+  \tadNom{FileDePriorite}
+  \tadParametres{Element ($\forall e_1 \in Element, e_2 \in Element, e_1 \neq e_2 \Rightarrow e_1 < e_2 \textit{ ou } e_1 > e_2$)}
+  \tadDependances{\booleen}
+  \begin{tadOperations}{obtenirElementEtDefiler}
+  
+    \tadOperation{fileDePriorite}{}{\filedepriorite}
+    \tadOperation{estVide}{\filedepriorite}{\booleen}
+    \tadOperation{enfiler}{\tadParams{\filedepriorite, \textbf{Element}}}{\filedepriorite}
+    \tadOperationAvecPreconditions{obtenirElementEtDefiler}{\filedepriorite}{\tadParams{\filedepriorite, \textbf{Element}}}
+    
+  \end{tadOperations}
+
+  \begin{tadPreconditions}{obtenirElementEtDefiler(f)}
+    \tadPrecondition{obtenirElementEtDefiler(f)}{non(estVide(f))}
+  \end{tadPreconditions}
+
+  \parbox{\linewidth}{\raggedright
+      \begin{tadAxiomes}
+          \tadAxiome{estVide(fileDePriorite())}
+          \tadAxiome{non(estVide(enfiler(f, e)))}
+          \tadAxiome{obtenirElementEtDefiler(enfiler(fileDePriorite(),e)) = fileDePriorite(),e}
+          \tadAxiome{e \leq obtenirElementEtDefiler(f)[2] \Rightarrow obtenirElementEtDefiler(enfiler(f,e)) = f,e}
+          \tadAxiome{e > obtenirElementEtDefiler(f)[2] \Rightarrow obtenirElementEtDefiler(enfiler(f,e)) = enfiler(obtenirElementEtDefiler(f)[1],e),obtenirElementEtDefiler(f)[2]}
+      \end{tadAxiomes}
+  }
+\end{tad}
+

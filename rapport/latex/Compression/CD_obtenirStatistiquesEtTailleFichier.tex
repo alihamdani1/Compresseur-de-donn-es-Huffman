@@ -1,0 +1,15 @@
+\begin{algorithme}
+    \procedure{obtenirStatistiquesEtTailleFichier}{\paramEntreeSortie{f : \fichierbinaire}, \paramSortie{s : \statistiques, taille : \naturel}}
+    {estOuvert(f) et (mode(f) $=$ lecture)}
+    {s : \statistiques, taille : Naturel}
+    {
+        \instruction{positionnerAuDebut(f)}
+        \affecter{s}{statistiques()}
+        \affecter{taille}{0}
+        \tantque{non(finFichier(f))}
+        {
+            \instruction{incrementerOccurence(s, lireOctet(f))} 
+            \affecter{taille}{taille + 1}   
+        }
+    }
+\end{algorithme}

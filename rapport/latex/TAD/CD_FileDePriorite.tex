@@ -1,0 +1,46 @@
+\begin{algorithme}
+    \procedure{enfiler}{\paramEntreeSortie{fdp : \textbf{FileDePriorite}}, \paramEntree{e : \textbf{Element}}}{}
+    {temp : \textbf{FileDePriorite}}
+    {
+         \sialorssinon{estVide(fdp) ou e $<$ fdp\motclefDereferencer .element}
+         { 
+            \instruction{\allouer{temp}}
+            \affecter{temp\motclefDereferencer .element}{e}
+            \affecter{temp\motclefDereferencer .fileSuivante}{fdp}
+            \affecter{fdp}{temp}            
+         }
+         {
+            \instruction{\textbf{enfiler}(fdp\motclefDereferencer .fileSuivante, e)}{}
+         }
+    }
+\end{algorithme}
+
+\bigbreak
+\begin{algorithme}
+    \procedure{obtenirElementEtDefiler}{\paramEntreeSortie{fdp : \textbf{FileDePriorite}, \paramSortie{e : \textbf{Element}}}}{non(estVide(fdp))}
+    {temp : \textbf{FileDePriorite}}
+    {
+        \affecter{e}{fdp\motclefDereferencer .element}
+        \affecter{temp}{fdp}
+        \affecter{fdp}{temp\motclefDereferencer .listeSuivante}
+        \instruction{\desallouer{temp}}
+    }
+\end{algorithme}
+
+\bigbreak
+\begin{algorithme}
+    \fonction{fileDePriorite}{}{\textbf{FileDePriorite}}{}
+    {}
+    {
+        \retourner{\textbf{NIL}}
+    }
+\end{algorithme}
+
+\bigbreak
+\begin{algorithme}
+    \fonction{estVide}{fdp : \textbf{FileDePriorite}}{\booleen}{}
+    {}
+    {
+        \retourner{fdp = \textbf{NIL}}
+    }
+\end{algorithme}
